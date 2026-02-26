@@ -1,0 +1,45 @@
+<div class="bg">
+  <div class="top">
+    <h2>Dashboard </h2>
+    <div class="actions">
+      <button class="btn" (click)="goManage()">Manage Owners</button>
+      <button class="btn ghost" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="title">Total Owners</div>
+      <div class="value">{{ count }}</div>
+    </div>
+
+    <div class="card">
+      <div class="title">Total Revenue</div>
+      <div class="value">{{ dashboard?.totalRevenue ?? '-' }}</div>
+    </div>
+
+    <div class="card">
+      <div class="title">Total Orders</div>
+      <div class="value">{{ dashboard?.totalOrders ?? '-' }}</div>
+    </div>
+  </div>
+
+  <div class="searchBox">
+    <h3>Search Owner by Email</h3>
+    <div class="row">
+      <input [(ngModel)]="email" placeholder="Enter email" />
+      <button class="btn" (click)="search()">Search</button>
+    </div>
+
+    <p class="msg" *ngIf="msg">{{ msg }}</p>
+
+    <div class="result" *ngIf="searchResult">
+      <p><b>ID:</b> {{ searchResult.id }}</p>
+      <p><b>Name:</b> {{ searchResult.name }}</p>
+      <p><b>Email:</b> {{ searchResult.email }}</p>
+      <p><b>Active:</b> {{ searchResult.active }}</p>
+      <p><b>Revenue:</b> {{ searchResult.totalRevenue }}</p>
+      <p><b>Orders:</b> {{ searchResult.totalOrders }}</p>
+    </div>
+  </div>
+</div>

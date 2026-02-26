@@ -1,0 +1,217 @@
+<div class="bg">
+  <div class="layout">
+
+    <section class="card">
+      <h2>Shop Owner Registration</h2>
+
+      <p class="mini" *ngIf="editingId">Editing ID: {{ editingId }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>Name</label>
+        <input type="text" formControlName="name" placeholder="Enter name" />
+        <p class="err" *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+          Name required (min 3 letters)
+        </p>
+
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="Enter email" />
+        <p class="err" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          Valid email required
+        </p>
+
+        <label>Password <span class="mini">(required only for Create)</span></label>
+        <input type="password" formControlName="password" placeholder="Enter password" />
+
+        <button class="btn primary" type="submit">
+          {{ editingId ? 'Update' : 'Create' }}
+        </button>
+
+        <button *ngIf="editingId" class="btn ghost" type="button" (click)="cancelEdit()">
+          Cancel
+        </button>
+
+        <p class="status" *ngIf="loading">Loading...</p>
+        <p class="status errText" *ngIf="errorMsg">{{ errorMsg }}</p>
+      </form>
+    </section>
+
+    <section class="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>NAME</th>
+            <th>EMAIL</th>
+            <th>ACTIVE</th>
+            <th>REVENUE</th>
+            <th>ORDERS</th>
+
+            <!-- ADDED -->
+            <th>STATUS</th>
+            <th>PASSWORD</th>
+            <th>REV / ORD</th>
+
+            <th>EDIT</th>
+            <th>DELETE</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let o of owners; trackBy: trackById">
+            <td>{{ o.id }}</td>
+            <td>{{ o.name }}</td>
+            <td>{{ o.email }}</td>
+            <td>{{ o.active }}</td>
+            <td>{{ o.totalRevenue }}</td>
+            <td>{{ o.totalOrders }}</td>
+
+            <!-- ACTIVATE / DEACTIVATE -->
+            <td>
+              <button class="btn" type="button" (click)="toggleActive(o)">
+                {{ o.active ? 'Deactivate' : 'Activate' }}
+              </button>
+            </td>
+
+            <!-- CHANGE PASSWORD -->
+            <td>
+              <button class="btn" type="button" (click)="openPassword(o)">Change</button>
+
+              <div *ngIf="pwdId === o.id" style="margin-top:8px;">
+                <input
+                  type="password"
+                  [(ngModel)]="newPassword"
+                  placeholder="New password"
+                />
+                <button class="btn edit" type="button" (click)="savePassword()">
+                  Save
+                </button>
+              </div>
+            </td>
+
+            <!-- UPDATE REVENUE & ORDERS -->
+            <td>
+              <button class="btn" type="button" (click)="openRevenue(o)">Update</button>
+
+              <div *ngIf="revId === o.id" style="margin-top:8px;">
+                <input
+                  type="number"
+                  [(ngModel)]="revenue"
+                  placeholder="Revenue"
+                />
+                <input
+                  type="number"
+                  [(ngModel)]="orders"
+                  placeholder="Orders"
+                />
+                <button class="btn edit" type="button" (click)="saveRevenue()">
+                  Save
+                </button>
+              </div>
+            </td>
+
+            <td>
+              <button class="btn edit" type="button" (click)="startEdit(o)">
+                Edit
+              </button>
+            </td>
+
+            <td>
+              <button class="btn del" type="button" (click)="deleteOwner(o)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="!loading && owners.length === 0">
+            <td colspan="11" class="empty">No owners found</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- <div class="bg">
+  <div class="layout">
+
+    <section class="card">
+      <h2>Shop Owner CRUD</h2>
+
+      <p class="mini" *ngIf="editingId">Editing ID: {{ editingId }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>Name</label>
+        <input type="text" formControlName="name" placeholder="Enter name" />
+        <p class="err" *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+          Name required (min 3 letters)
+        </p>
+
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="Enter email" />
+        <p class="err" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          Valid email required
+        </p>
+
+        <label>Password <span class="mini">(required only for Create)</span></label>
+        <input type="password" formControlName="password" placeholder="Enter password" />
+
+        <button class="btn primary" type="submit">
+          {{ editingId ? 'Update' : 'Create' }}
+        </button>
+
+        <button *ngIf="editingId" class="btn ghost" type="button" (click)="cancelEdit()">
+          Cancel
+        </button>
+
+        <p class="status" *ngIf="loading">Loading...</p>
+        <p class="status errText" *ngIf="errorMsg">{{ errorMsg }}</p>
+      </form>
+    </section>
+
+    <section class="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>NAME</th>
+            <th>EMAIL</th>
+            <th>ACTIVE</th>
+            <th>REVENUE</th>
+            <th>ORDERS</th>
+            <th>EDIT</th>
+            <th>DELETE</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let o of owners; trackBy: trackById">
+            <td>{{ o.id }}</td>
+            <td>{{ o.name }}</td>
+            <td>{{ o.email }}</td>
+            <td>{{ o.active }}</td>
+            <td>{{ o.totalRevenue }}</td>
+            <td>{{ o.totalOrders }}</td>
+            <td><button class="btn edit" type="button" (click)="startEdit(o)">Edit</button></td>
+            <td><button class="btn del" type="button" (click)="deleteOwner(o)">Delete</button></td>
+          </tr>
+
+          <tr *ngIf="!loading && owners.length === 0">
+            <td colspan="8" class="empty">No owners found</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</div> -->

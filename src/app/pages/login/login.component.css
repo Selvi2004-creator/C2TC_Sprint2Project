@@ -1,0 +1,44 @@
+.bg{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(120deg, #4fb6d6, #d86a8d);
+  padding: 20px;
+}
+.card{
+  width: 360px;
+  padding: 26px 22px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 14px 35px rgba(0,0,0,0.25);
+  backdrop-filter: blur(8px);
+}
+h2{
+  text-align:center;
+  margin: 0 0 18px;
+  color:#ff6a3d;
+  font-weight:900;
+}
+label{ display:block; margin: 14px 0 6px; color:white; font-weight:700; }
+input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.18);
+  color:white;
+  outline:none;
+}
+.btn{
+  margin-top:18px;
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  font-weight:900;
+  cursor:pointer;
+  background: rgba(255,255,255,0.30);
+  color:white;
+}
+.msg{ margin-top:12px; text-align:center; font-weight:800; color:#ff2f5b; }

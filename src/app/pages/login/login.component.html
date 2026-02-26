@@ -1,0 +1,19 @@
+<div class="bg">
+  <div class="card">
+    <h2>Shop Owner Login</h2>
+
+    <form [formGroup]="form" (ngSubmit)="login()">
+      <label>Email</label>
+      <input formControlName="email" type="email" placeholder="Enter email" />
+
+      <label>Password</label>
+      <input formControlName="password" type="password" placeholder="Enter password" />
+
+      <button class="btn" type="submit" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+      <p class="msg" *ngIf="msg">{{ msg }}</p>
+    </form>
+  </div>
+</div>
